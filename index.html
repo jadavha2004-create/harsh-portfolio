@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Harsh Jadhao — Designer · Editor · Developer</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Instrument+Serif:ital@0;1&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#efe9dc;--fg:#111;--mut:#5d584d;--card:#f8f4ea;--blue:#2f3bff;--pink:#ff4fa3;--yel:#ffd23f;
+--d:'Bricolage Grotesque','Arial Black',sans-serif;--s:'Instrument Serif',Georgia,serif;--m:'DM Mono',ui-monospace,monospace;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f0f12;--fg:#f4efe3;--mut:#a39e92;--card:#18181d}}
+:root[data-theme="dark"]{--bg:#0f0f12;--fg:#f4efe3;--mut:#a39e92;--card:#18181d}
+html{scroll-behavior:smooth;scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box;margin:0}
+body{background:var(--bg);color:var(--fg);font-family:var(--d);overflow-x:hidden;line-height:1.5}
+a{color:inherit;text-decoration:none}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:40;opacity:.06;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)'/%3E%3C/svg%3E")}
+.mono{font-family:var(--m);font-size:12px;letter-spacing:.08em;text-transform:uppercase}
+.ser{font-family:var(--s);font-style:italic;font-weight:400}
+nav{position:fixed;top:0;left:0;right:0;z-index:30;display:flex;justify-content:space-between;align-items:center;padding:calc(14px + env(safe-area-inset-top,0px)) 4vw 14px;mix-blend-mode:difference;color:#fff}
+nav b{font-weight:800;font-size:22px;letter-spacing:-.04em}
+nav div{display:flex;gap:20px;align-items:center}
+nav button{background:none;border:1px solid #fff;color:#fff;border-radius:99px;padding:5px 12px;cursor:pointer;font:inherit;font-family:var(--m);font-size:11px}
+section{padding:110px 4vw;position:relative}
+.hero{min-height:100vh;display:flex;flex-direction:column;justify-content:center;overflow:hidden;padding-top:130px}
+h1{font-weight:800;font-size:clamp(46px,10.5vw,170px);line-height:.9;letter-spacing:-.055em;position:relative;z-index:2}
+h1 .ser{font-size:1.08em;letter-spacing:-.03em;color:var(--blue)}
+h1 u{text-decoration:none;background:var(--yel);color:#111;padding:0 .12em;border-radius:.12em;display:inline-block;transform:rotate(-2.5deg)}
+.row{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;margin-top:44px;flex-wrap:wrap;position:relative;z-index:2}
+.sub{max-width:430px;color:var(--mut);font-size:18px}
+.cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}
+.btn{display:inline-block;padding:15px 28px;border-radius:99px;border:2px solid var(--fg);font-weight:600;transition:transform .2s,background .25s,color .25s}
+.btn.f{background:var(--fg);color:var(--bg)}
+.btn:hover{background:var(--blue);border-color:var(--blue);color:#fff}
+.badge{width:150px;height:150px;position:relative;flex:none}
+.badge svg{width:100%;animation:rot 14s linear infinite}
+.badge b{position:absolute;inset:0;display:grid;place-items:center;font-size:44px;color:var(--pink)}
+@keyframes rot{to{transform:rotate(360deg)}}
+.stk{position:absolute;z-index:1;padding:10px 18px;border-radius:99px;font-weight:700;font-size:15px;color:#111;box-shadow:4px 4px 0 #111;animation:fl 5s ease-in-out infinite}
+.s1{background:var(--pink);right:8vw;top:24vh;transform:rotate(8deg)}
+.s2{background:var(--yel);right:22vw;top:15vh;transform:rotate(-7deg);animation-delay:-1.5s}
+.s3{background:#7de7ff;right:4vw;top:42vh;transform:rotate(-4deg);animation-delay:-3s}
+@keyframes fl{50%{translate:0 -16px}}
+.shape{position:absolute;border-radius:50%;background:var(--blue);width:min(34vw,420px);aspect-ratio:1;right:-8vw;top:8vh;z-index:0;animation:mph 8s ease-in-out infinite;opacity:.95}
+@keyframes mph{50%{border-radius:38% 62% 55% 45%/52% 40% 60% 48%;transform:rotate(25deg) scale(1.06)}}
+.marq{background:var(--fg);color:var(--bg);overflow:hidden;white-space:nowrap;padding:16px 0;transform:rotate(-1.6deg);margin:20px -3vw}
+.marq div{display:inline-block;font-size:clamp(24px,4.5vw,52px);font-weight:800;letter-spacing:-.03em;animation:mq 30s linear infinite}
+.marq .ser{color:var(--yel)}
+@keyframes mq{to{transform:translateX(-50%)}}
+h2{font-size:clamp(40px,8vw,120px);font-weight:800;letter-spacing:-.05em;line-height:.9;margin-bottom:56px}
+h2 .ser{color:var(--pink);font-size:1.1em;letter-spacing:-.02em}
+h2 small{display:block;margin-bottom:18px;color:var(--mut)}
+.about{display:grid;grid-template-columns:1.2fr 1fr;gap:50px}
+.about p{font-size:clamp(20px,2.2vw,30px);line-height:1.3;letter-spacing:-.02em;margin-bottom:20px}
+.about p .ser{color:var(--blue)}
+.polaroid{background:#fff;color:#111;padding:14px 14px 22px;border-radius:6px;box-shadow:8px 8px 0 var(--fg);transform:rotate(3deg);max-width:380px;justify-self:center}
+.polaroid .ph{aspect-ratio:1;background:conic-gradient(from 20deg,var(--blue),var(--pink),var(--yel),var(--blue));display:grid;place-items:center;font-size:100px;font-weight:800;color:#fff;mix-blend-mode:normal;border-radius:3px}
+.polaroid p{font-size:18px;margin:14px 0 0;text-align:center}
+.svc a,.svc div.r{display:flex;justify-content:space-between;align-items:center;gap:20px;padding:26px 0;border-top:2px solid var(--fg);transition:padding .35s,background .35s,color .35s}
+.svc>:last-child{border-bottom:2px solid var(--fg)}
+.svc .r:hover{padding:26px 24px;background:var(--yel);color:#111}
+.svc .r:nth-child(2):hover{background:var(--pink)}.svc .r:nth-child(3):hover{background:#7de7ff}.svc .r:nth-child(4):hover{background:var(--blue);color:#fff}
+.svc h3{font-size:clamp(30px,6vw,84px);font-weight:800;letter-spacing:-.05em;line-height:1}
+.svc p{max-width:300px;font-size:15px;opacity:.8;text-align:right}
+.fl{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:36px}
+.fl button{font-family:var(--m);font-size:12px;text-transform:uppercase;letter-spacing:.06em;padding:10px 18px;border-radius:99px;border:2px solid var(--fg);background:none;color:var(--fg);cursor:pointer;transition:.2s}
+.fl button.on,.fl button:hover{background:var(--fg);color:var(--bg)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:26px}
+.card{background:var(--card);border:2px solid var(--fg);border-radius:22px;overflow:hidden;transition:transform .15s,box-shadow .25s,opacity .3s;transform-style:preserve-3d;will-change:transform}
+.card:hover{box-shadow:10px 10px 0 var(--fg)}
+.card.hide{display:none}
+.cv{height:230px;position:relative;overflow:hidden;display:grid;place-items:center;border-bottom:2px solid var(--fg)}
+.cv i{position:absolute;font-style:normal}
+.c1{background:var(--yel)}.c2{background:var(--blue)}.c3{background:var(--pink)}.c4{background:#7de7ff}.c5{background:#b8ff6b}.c6{background:#ff8a4c}
+.bro{display:flex;gap:8px;transform:rotate(-6deg)}
+.bro i{position:static;width:64px;height:150px;background:#111;border-radius:4px}
+.bro i:nth-child(2){background:#fff;height:170px}.bro i:nth-child(3){background:var(--pink)}
+.win{width:76%;height:70%;background:#fff;border:2px solid #111;border-radius:10px;padding:26px 12px 12px;position:relative;box-shadow:6px 6px 0 #111}
+.win:before{content:"● ● ●";position:absolute;top:5px;left:10px;font-size:9px;color:#111;letter-spacing:2px}
+.win i{position:static;display:block;height:12px;background:#111;margin-bottom:8px;border-radius:3px}
+.win i:nth-child(1){width:60%;height:20px;background:var(--blue)}.win i:nth-child(3){width:80%;background:#ddd}.win i:nth-child(4){width:45%;background:#ddd}
+.mag{width:130px;height:180px;background:#fff;border:2px solid #111;transform:rotate(5deg);padding:10px;color:#111;box-shadow:6px 6px 0 #111;display:flex;flex-direction:column;justify-content:space-between}
+.mag b{font-size:26px;letter-spacing:-.06em;line-height:.9}
+.mag span{font-family:var(--m);font-size:9px}
+.big{font-size:90px;font-weight:800;letter-spacing:-.06em;color:#111}
+.cb{padding:22px}
+.cb .mono{color:var(--mut);display:block;margin-bottom:8px}
+.cb h3{font-size:28px;letter-spacing:-.04em;line-height:1.05;margin-bottom:10px}
+.cb p{color:var(--mut);font-size:15px}
+.chips{display:flex;flex-wrap:wrap;gap:7px;margin-top:14px}
+.chips span{font-family:var(--m);font-size:11px;border:1.5px solid var(--fg);padding:3px 10px;border-radius:99px}
+.tl{display:grid;gap:18px;max-width:980px}
+.ex{border:2px solid var(--fg);border-radius:22px;padding:28px;background:var(--card);transition:transform .3s,background .3s}
+.ex:hover{transform:rotate(-.8deg) translateX(8px);background:var(--yel);color:#111}
+.ex h3{font-size:clamp(24px,3vw,38px);letter-spacing:-.04em;margin:8px 0 12px}
+.ex ul{padding-left:18px}
+.sk{display:flex;flex-wrap:wrap;gap:12px}
+.sk span{font-size:clamp(18px,2.4vw,30px);font-weight:600;letter-spacing:-.03em;padding:10px 22px;border:2px solid var(--fg);border-radius:99px;transition:.25s;cursor:default}
+.sk span:hover{background:var(--pink);color:#111;transform:rotate(-4deg) scale(1.08)}
+.sk span.ser{font-size:clamp(20px,2.8vw,34px);background:var(--fg);color:var(--bg)}
+.contact{background:var(--blue);color:#fff;border-radius:44px;margin:0 2vw 30px;padding:110px 4vw;text-align:center;overflow:hidden}
+.contact h2{margin-bottom:30px}.contact h2 .ser{color:var(--yel)}
+.contact a.m{font-size:clamp(20px,4.6vw,64px);font-weight:800;letter-spacing:-.04em;border-bottom:4px solid var(--yel)}
+.contact .cta{justify-content:center;margin-top:40px}
+.contact .btn{border-color:#fff}.contact .btn.f{background:#fff;color:var(--blue)}
+.contact .btn:hover{background:var(--yel);color:#111;border-color:var(--yel)}
+footer{text-align:center;padding:24px;color:var(--mut)}
+.rv{opacity:0;transform:translateY(50px) rotate(1deg);transition:opacity .9s,transform .9s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+#cur{position:fixed;left:0;top:0;width:16px;height:16px;border-radius:50%;background:#fff;mix-blend-mode:difference;pointer-events:none;z-index:50;display:none;transition:width .2s,height .2s}
+@media (hover:hover) and (pointer:fine){#cur{display:block}}
+@media(max-width:800px){.about{grid-template-columns:1fr}.svc p{display:none}.stk{display:none}.shape{opacity:.5}nav div a{display:none}.badge{display:none}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div id="cur"></div>
+<nav><b>hj.</b><div class="mono"><a href="#about">About</a><a href="#work">Work</a><a href="#exp">Experience</a><a href="#contact">Contact</a><button id="tg">◐ Theme</button></div></nav>
+
+<section class="hero">
+<div class="shape"></div>
+<span class="stk s1">Video Editor ▶</span><span class="stk s2">Graphic Design ✎</span><span class="stk s3">&lt;Frontend/&gt;</span>
+<p class="mono" style="margin-bottom:22px">● Portfolio 2026 — Based in India</p>
+<h1>I <span class="ser">design,</span><br>edit &amp; <u>build</u><br>things people <span class="ser" id="sc">remember.</span></h1>
+<div class="row">
+<div><p class="sub">Hi, I’m <b>Harsh Jadhao</b>, a designer, video editor and frontend developer who also happens to be an Electronics &amp; Telecom engineer.</p>
+<div class="cta"><a class="btn f" href="#work">See my work ↓</a><a class="btn" href="#contact">Say hello</a></div></div>
+<div class="badge"><svg viewBox="0 0 150 150"><defs><path id="p" d="M75 75m-58 0a58 58 0 1 1 116 0a58 58 0 1 1-116 0"/></defs><text font-family="DM Mono,monospace" font-size="12.5" letter-spacing="3" fill="currentColor"><textPath href="#p">AVAILABLE FOR WORK ✦ AVAILABLE FOR WORK ✦</textPath></text></svg><b>✺</b></div>
+</div>
+</section>
+
+<div class="marq"><div id="mq"></div></div>
+
+<section id="about">
+<h2 class="rv"><small class="mono">01 / About</small>Part artist,<br>part <span class="ser">engineer.</span></h2>
+<div class="about">
+<div class="rv">
+<p>I’m an <span class="ser">Electronics &amp; Telecommunication</span> student who can’t stop making things, from posters and edited videos to full React apps.</p>
+<p>Signal processing taught me to love <span class="ser">detail</span>. Design taught me to love <span class="ser">feeling</span>. I like work that has both.</p>
+<p>Off screen, I’m a national-level rifle shooter. Focus is a habit.</p>
+</div>
+<div class="polaroid rv"><div class="ph">HJ</div><p class="ser">Harsh, mid-creative-chaos</p></div>
+</div>
+</section>
+
+<section>
+<h2 class="rv"><small class="mono">02 / Services</small>What I <span class="ser">make.</span></h2>
+<div class="svc rv">
+<div class="r"><h3>Graphic Design</h3><p>Posters, brochures and brand visuals in Photoshop, Illustrator and CorelDRAW.</p></div>
+<div class="r"><h3>Video Editing</h3><p>Reels and motion graphics in Premiere Pro and After Effects.</p></div>
+<div class="r"><h3>UI / UX Design</h3><p>Flows and interfaces in Figma that are ready to build.</p></div>
+<div class="r"><h3>Frontend Dev</h3><p>React, Node and JavaScript apps that move well and work fast.</p></div>
+</div>
+</section>
+
+<section id="work">
+<h2 class="rv"><small class="mono">03 / Selected work</small>Stuff I’m <span class="ser">proud of.</span></h2>
+<div class="fl rv" id="fl"><button class="on" data-f="all">All</button><button data-f="design">Design</button><button data-f="web">Web</button><button data-f="code">Code</button></div>
+<div class="grid">
+<article class="card rv" data-c="design"><div class="cv c1"><div class="bro"><i></i><i></i><i></i></div></div><div class="cb"><span class="mono">Print · Graphic Design</span><h3>College Brochure</h3><p>A tri-fold brochure presenting the college’s programs, campus and achievements, designed for clean hierarchy and print.</p><div class="chips"><span>Illustrator</span><span>Photoshop</span><span>CorelDRAW</span></div></div></article>
+<article class="card rv" data-c="web design"><div class="cv c2"><div class="win"><i></i><i style="background:#ddd"></i><i></i><i></i></div></div><div class="cb"><span class="mono">Web · UI/UX</span><h3>College Website</h3><p>A responsive college website with clear navigation, a modern layout and consistent components across pages.</p><div class="chips"><span>HTML5</span><span>CSS3</span><span>JavaScript</span><span>Figma</span></div></div></article>
+<article class="card rv" data-c="design"><div class="cv c3"><div class="mag"><span>VOL. 01</span><b>THE<br>MAG.</b><span>EDITORIAL</span></div></div><div class="cb"><span class="mono">Editorial · Layout</span><h3>College Magazine</h3><p>An editorial magazine layout with strong typography, article spreads and a cohesive visual identity.</p><div class="chips"><span>Photoshop</span><span>Illustrator</span><span>Layout</span></div></div></article>
+<article class="card rv" data-c="web code"><div class="cv c4"><span class="big">≈∿≈</span></div><div class="cb"><span class="mono">Web App · Signal Processing</span><h3>Ultrasonic Attendance System</h3><p>Browser-based attendance that detects ultrasonic frequencies with FFT analysis and runs live sessions over WebSockets.</p><div class="chips"><span>React</span><span>Node</span><span>Socket.IO</span><span>MongoDB</span></div></div></article>
+<article class="card rv" data-c="code"><div class="cv c5"><span class="big">$↓</span></div><div class="cb"><span class="mono">Dashboard · Python</span><h3>Cloud Cost Optimizer</h3><p>A dashboard concept that tracks cloud usage, shows trends visually and suggests cost savings.</p><div class="chips"><span>Python</span><span>Data Analysis</span><span>Charts</span></div></div></article>
+<article class="card rv" data-c="web code"><div class="cv c6"><span class="big">AI?</span></div><div class="cb"><span class="mono">Web App · AI APIs</span><h3>AI Interview Simulator</h3><p>An interview-practice app that uses AI APIs to ask questions and give structured feedback.</p><div class="chips"><span>React</span><span>JavaScript</span><span>AI APIs</span></div></div></article>
+</div>
+</section>
+
+<section id="exp">
+<h2 class="rv"><small class="mono">04 / Experience</small>Where I’ve <span class="ser">worked.</span></h2>
+<div class="tl">
+<div class="ex rv"><span class="mono">Feb – Mar 2026 · Remote</span><h3>Cloud &amp; DevOps Intern, ApexaiQ Technologies</h3><ul><li>Worked with Docker, Kubernetes and Linux on deployment workflows.</li><li>Wrote Python scripts and supported automation and troubleshooting.</li></ul></div>
+<div class="ex rv"><span class="mono">Jun – Dec 2025 · Remote</span><h3>Frontend Developer Intern, Onesmarter</h3><ul><li>Built responsive React.js interfaces and integrated APIs.</li><li>Turned UI/UX designs into working apps, then debugged and tested them.</li></ul></div>
+</div>
+</section>
+
+<section>
+<h2 class="rv"><small class="mono">05 / Toolbox</small>My <span class="ser">weapons.</span></h2>
+<div class="sk rv">
+<span class="ser">Photoshop</span><span class="ser">Illustrator</span><span class="ser">Premiere Pro</span><span class="ser">After Effects</span><span class="ser">CorelDRAW</span><span class="ser">Figma</span>
+<span>React.js</span><span>React Native</span><span>Node.js</span><span>JavaScript</span><span>HTML5 / CSS3</span><span>Python</span><span>C / C++</span><span>Docker</span><span>Kubernetes</span><span>Linux</span><span>Git &amp; GitHub</span><span>Postman</span><span>Signal Processing</span><span>Excel</span>
+</div>
+</section>
+
+<section id="contact" class="contact rv">
+<p class="mono" style="margin-bottom:20px">06 / Contact</p>
+<h2>Let’s make<br>something <span class="ser">loud.</span></h2>
+<a class="m" href="mailto:jadavha2004@gmail.com">jadavha2004@gmail.com</a>
+<div class="cta"><a class="btn f" href="https://linkedin.com/in/harsh-jadhao" target="_blank" rel="noopener">LinkedIn ↗</a><a class="btn" href="https://github.com/harshjadav19" target="_blank" rel="noopener">GitHub ↗</a><a class="btn" href="tel:+918624026120">Call</a></div>
+</section>
+<footer class="mono">© 2026 Harsh Anil Jadhao · Made by hand, with love</footer>
+
+<script>
+var w=['GRAPHIC DESIGN','VIDEO EDITING','UI/UX','FRONTEND','BROCHURES','MAGAZINES'],s='';
+for(var i=0;i<6;i++)s+=w.join(' <span class="ser">✦</span> ')+' <span class="ser">✦</span> ';
+document.getElementById('mq').innerHTML=s;
+var io=new IntersectionObserver(function(e){e.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}})},{threshold:.1});
+document.querySelectorAll('.rv').forEach(function(el,i){el.style.transitionDelay=(i%3)*90+'ms';io.observe(el)});
+var c=document.getElementById('cur');
+addEventListener('mousemove',function(e){c.style.transform='translate('+(e.clientX-8)+'px,'+(e.clientY-8)+'px)'});
+document.querySelectorAll('a,button,.card,.sk span,.r').forEach(function(el){el.addEventListener('mouseenter',function(){c.style.width=c.style.height='48px';c.style.marginLeft=c.style.marginTop='-16px'});el.addEventListener('mouseleave',function(){c.style.width=c.style.height='16px';c.style.marginLeft=c.style.marginTop='0'})});
+document.querySelectorAll('.card').forEach(function(k){k.addEventListener('mousemove',function(e){var r=k.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;k.style.transform='perspective(800px) rotateY('+x*8+'deg) rotateX('+-y*8+'deg) translateY(-6px)'});k.addEventListener('mouseleave',function(){k.style.transform=''})});
+document.querySelectorAll('#fl button').forEach(function(b){b.onclick=function(){document.querySelectorAll('#fl button').forEach(function(x){x.classList.remove('on')});b.classList.add('on');var f=b.dataset.f;document.querySelectorAll('.card').forEach(function(k){k.classList.toggle('hide',f!=='all'&&k.dataset.c.indexOf(f)<0)})}});
+var sc=document.getElementById('sc'),t=sc.textContent,ch='abcdefghijklmnopqrstuvwxyz!?#*';
+function scr(){var n=0,id=setInterval(function(){sc.textContent=t.split('').map(function(l,i){return i<n?l:ch[Math.floor(Math.random()*ch.length)]}).join('');n+=.5;if(n>t.length){sc.textContent=t;clearInterval(id)}},40)}
+setTimeout(scr,500);sc.addEventListener('mouseenter',scr);
+document.getElementById('tg').onclick=function(){var r=document.documentElement,d=getComputedStyle(r).getPropertyValue('--bg').trim()==='#0f0f12';r.setAttribute('data-theme',d?'light':'dark')};
+</script>
+</body>
+</html>
